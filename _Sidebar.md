@@ -1,1 +1,1 @@
-[Existing page](/ABC)
+[Existing page](ABC)
