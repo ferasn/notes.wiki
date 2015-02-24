@@ -81,6 +81,21 @@
 * dashboard applications 2,3 and 4 are provided in release 7.2 or later  of IBM SmartCloud® Monitoring and IBM Tivoli® Monitoring for Virtual Environments
 * One can also create custom dashboard
 
+### Tivoli Authorization Policy Server
+* Consists of two installable components:
+  1. Tivoli Authorization Policy Server: 
+    * must be installed on the same system as an IBM Dashboard Application Services Hub
+  2. tivcmd Command Line Interface for Authorization Policy:
+    * Can be installed on the same system as the Authorization Policy Server, or it can be installed on an administrator's computer and communicate via HTTP or HTTPS to the Authorization Policy Server
+* role-based access control (RBAC).  permissions are assigned to roles.
+* more granular access control than Tivoli Enterprise Portal user management permissions and application assignments
+* Enforcement of authorization policies occurs in the dashboard data provider component of the Tivoli Enterprise Portal Server 
+* To avoid delays caused by querying the master policy file store across the network, the dashboard data provider downloads its own local copy of the policy file store from the Authorization Policy Server and uses it for authorization checking.
+* When a V6.3 Tivoli Enterprise Portal Server is installed, authorization policy enforcement is disabled by default. When it is disabled, the dashboard data provider uses Tivoli Enterprise Portal user management permissions and application assignments to determine what agent types the dashboard users are allowed to view. At a later time, after your dashboard environment is working and your administrators have defined an appropriate set of roles and permissions, you can enable authorization policy enforcement by reconfiguring the Tivoli Enterprise Portal Server. Once authorization policy enforcement is enabled in the portal server, the dashboard data provider uses the authorization policies instead of Tivoli Enterprise Portal permissions and application assignments to determine what monitoring resources a dashboard user can access.
+* If a dashboard user also uses the Tivoli Enterprise Portal, they might see a different set of resources because the portal client uses Tivoli Enterprise Portal user management permissions and application assignments to determine what resources a user can access.
+
+
+
 ### [Tivoli Monitoring Media](http://www-01.ibm.com/support/knowledgecenter/SSTFXA_6.3.0.2/com.ibm.itm.doc_6.3fp2/install/support_media.htm?lang=en)
 * IBM Tivoli Monitoring Base DVD (platform-specific (Windows, Linux, or UNIX))
   1. Tivoli Enterprise Monitoring Server and its application support
